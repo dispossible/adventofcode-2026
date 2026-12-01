@@ -10,7 +10,7 @@ export default class Array2D<T = string> {
     }
 
     get values() {
-        return this.array.map((row) => [...row]);
+        return this.array.map(row => [...row]);
     }
 
     get(x: number, y: number): T | undefined {
@@ -62,12 +62,15 @@ export default class Array2D<T = string> {
     }
 
     log() {
-        console.log(this.array.map((row) => row.join("")).join("\n"));
+        console.log(this.array.map(row => row.join('')).join('\n'));
     }
 }
 
 export class Position {
-    constructor(public x: number, public y: number) {}
+    constructor(
+        public x: number,
+        public y: number,
+    ) {}
 
     equals(other: Position): boolean {
         return this.x === other.x && this.y === other.y;

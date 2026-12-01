@@ -6,50 +6,28 @@
     "bugs": {
         "url": "https://github.com/dispossible/adventofcode-2026/issues"
     },
+    "author": "Dispossible",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/dispossible/adventofcode-2026.git"
     },
-    "author": "Dispossible",
     "type": "module",
     "main": "index.js",
     "scripts": {
-        "10": "npx tsx 01/index.ts",
-        "11": "npx tsx 01/index.ts",
-        "12": "npx tsx 01/index.ts",
-        "13": "npx tsx 01/index.ts",
-        "14": "npx tsx 01/index.ts",
-        "15": "npx tsx 01/index.ts",
-        "16": "npx tsx 01/index.ts",
-        "17": "npx tsx 01/index.ts",
-        "18": "npx tsx 01/index.ts",
-        "19": "npx tsx 01/index.ts",
-        "20": "npx tsx 01/index.ts",
-        "21": "npx tsx 01/index.ts",
-        "22": "npx tsx 01/index.ts",
-        "23": "npx tsx 01/index.ts",
-        "24": "npx tsx 01/index.ts",
         "create": "npx tsx create.ts",
-        "01": "npx tsx 01/index.ts",
-        "02": "npx tsx 01/index.ts",
-        "03": "npx tsx 01/index.ts",
-        "04": "npx tsx 01/index.ts",
-        "05": "npx tsx 01/index.ts",
-        "06": "npx tsx 01/index.ts",
-        "07": "npx tsx 01/index.ts",
-        "08": "npx tsx 01/index.ts",
-        "09": "npx tsx 01/index.ts"
+        "01": "npx tsx 01/index.ts"
     },
     "dependencies": {
         "chalk": "^6.0.1",
         "tsx": "^4.23.15",
         "typescript": "^7.0.2"
     },
+    "devDependencies": {
+        "@types/node": "^26.6.11",
+        "oxfmt": "^0.81.0"
+    },
     "allowScripts": {
         "esbuild@0.28.2": true,
         "fsevents@2.3.3": true
-    },
-    "devDependencies": {
-        "@types/node": "^26.6.11"
     }
 }

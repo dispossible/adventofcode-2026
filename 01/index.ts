@@ -1,10 +1,10 @@
-import { readFile } from "../utils/file.js";
+import { readFile } from '../utils/file.js';
 
 (async () => {
-    console.log(await partOne("./00/test.txt")); // 0
-    console.log(await partOne("./00/input.txt"));
-    console.log(await partTwo("./00/test.txt")); // 0
-    console.log(await partTwo("./00/input.txt"));
+    console.log(await partOne('./00/test.txt')); // 0
+    console.log(await partOne('./00/input.txt'));
+    console.log(await partTwo('./00/test.txt')); // 0
+    console.log(await partTwo('./00/input.txt'));
 })();
 
 async function partOne(path: string): Promise<number> {
