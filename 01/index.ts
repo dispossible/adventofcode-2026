@@ -1,6 +1,5 @@
 import { readFile } from '../utils/file.js';
-
-import { countInstances } from '../utils/array.js';
+import { Counter } from '../utils/Counter.js';
 
 (async () => {
     console.log(await partOne('./01/test.txt')); // 186276
@@ -9,17 +8,12 @@ import { countInstances } from '../utils/array.js';
     console.log(await partTwo('./01/input.txt'));
 })();
 
-async function partOne(path: string, flip = false): Promise<number> {
+async function partOne(path: string): Promise<number> {
     const input = await readFile(path);
-    const counts = countInstances(input);
-    const countPairs = [...counts.entries()];
-    countPairs.sort(([_, a], [__, b]) => (flip ? a - b : b - a));
-
-    const [[a, _a], [b, _b], [c, _c]] = countPairs;
-
-    return parseInt(a) * parseInt(b) * parseInt(c);
+    return new Counter(input).mostCommon(3).reduce((a, [b]) => a * parseInt(b), 1);
 }
 
 async function partTwo(path: string): Promise<number> {
-    return partOne(path, true);
+    const input = await readFile(path);
+    return new Counter(input).leastCommon(3).reduce((a, [b]) => a * parseInt(b), 1);
 }
