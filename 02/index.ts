@@ -1,8 +1,7 @@
 import { Counter } from '../utils/Counter.js';
 import { readEntireFile } from '../utils/file.js';
 
-const rawRoute = 'roygbv';
-const route = rawRoute.split('');
+const route = 'roygbvroygbv';
 
 (async () => {
     console.log(await partOne('obbvb')); // 16
@@ -24,22 +23,16 @@ async function partOneFile(path: string): Promise<number> {
 
 async function partOne(input: string): Promise<number> {
     const steps = input.split('');
-
-    let moves = 0;
-    let totalTravelTime = 0;
+    let travelTime = 0;
+    let position = 'r';
 
     for (const step of steps) {
-        let travelTime = 0;
-
-        while (route[moves % route.length] != step || travelTime <= 0) {
-            moves++;
-            travelTime++;
-        }
-
-        totalTravelTime += travelTime;
+        const pathAhead = route.substring(route.indexOf(position) + 1, route.length);
+        travelTime += pathAhead.indexOf(step) + 1;
+        position = step;
     }
 
-    return totalTravelTime;
+    return travelTime;
 }
 
 async function partTwoFile(path: string): Promise<number> {
@@ -57,8 +50,7 @@ async function partTwo(input: string): Promise<number> {
         let mostDistance = 0;
 
         for (const [key] of counter.entries()) {
-            const path = rawRoute + rawRoute;
-            const pathAhead = path.substring(path.indexOf(position) + 1, path.length);
+            const pathAhead = route.substring(route.indexOf(position) + 1, route.length);
             const distance = pathAhead.indexOf(key) + 1;
             if (distance > mostDistance) {
                 mostDistance = distance;
