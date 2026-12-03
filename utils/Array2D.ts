@@ -57,6 +57,14 @@ export default class Array2D<T = string> {
         };
     }
 
+    isOOB(x: number, y: number) {
+        return x < 0 || y < 0 || x >= this.width || y >= this.height;
+    }
+
+    isOOBPosition({ x, y }: { x: number; y: number }) {
+        return this.isOOB(x, y);
+    }
+
     clone(): Array2D<T> {
         return new Array2D(this.values);
     }

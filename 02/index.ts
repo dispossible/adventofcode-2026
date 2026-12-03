@@ -14,6 +14,11 @@ const route = 'roygbvroygbv';
     console.log(await partTwo('groovyyoyo')); // 55
     console.log(await partTwo('roygbvroygbvroygbv')); // 103
     console.log(await partTwoFile('./02/input.txt'));
+    console.log(await quickPartTwo('rybryb')); // 32
+    console.log(await quickPartTwo('vrvbvg')); // 33
+    console.log(await quickPartTwo('groovyyoyo')); // 55
+    console.log(await quickPartTwo('roygbvroygbvroygbv')); // 103
+    console.log(await quickPartTwo(await readEntireFile('./02/input.txt')));
 })();
 
 async function partOneFile(path: string): Promise<number> {
@@ -64,4 +69,13 @@ async function partTwo(input: string): Promise<number> {
     }
 
     return travelTime;
+}
+
+async function quickPartTwo(input: string): Promise<number> {
+    const counter = Counter.fromString(input);
+    let distance = counter.getCount('r') * 6;
+    for (const c of ['v', 'b', 'g', 'y', 'o']) {
+        distance += counter.getCount(c) * 6 - 1;
+    }
+    return distance;
 }
