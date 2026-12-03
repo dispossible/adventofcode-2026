@@ -16,7 +16,8 @@
     "scripts": {
         "create": "npx tsx create.ts",
         "01": "npx tsx 01/index.ts",
-        "02": "npx tsx 02/index.ts"
+        "02": "npx tsx 02/index.ts",
+        "03": "npx tsx 03/index.ts"
     },
     "dependencies": {
         "chalk": "^6.0.1",
