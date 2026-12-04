@@ -35,3 +35,11 @@ export function countInstances<T>(arr: T[]): Map<T, number> {
     }
     return counts;
 }
+
+export function batch<T>(arr: T[], batchSize = 1): T[][] {
+    const batches: T[][] = [];
+    for (let i = 0; i < arr.length; i += batchSize) {
+        batches.push(arr.slice(i, i + batchSize));
+    }
+    return batches;
+}

@@ -1,5 +1,6 @@
 import { Counter } from '../utils/Counter.js';
 import { readEntireFile } from '../utils/file.js';
+import { timer } from '../utils/timer.js';
 
 const route = 'roygbvroygbv';
 
@@ -18,7 +19,9 @@ const route = 'roygbvroygbv';
     console.log(await quickPartTwo('vrvbvg')); // 33
     console.log(await quickPartTwo('groovyyoyo')); // 55
     console.log(await quickPartTwo('roygbvroygbvroygbv')); // 103
-    console.log(await quickPartTwo(await readEntireFile('./02/input.txt')));
+
+    console.log(await timer(async () => partTwo(await readEntireFile('./02/input.txt'))));
+    console.log(await timer(async () => quickPartTwo(await readEntireFile('./02/input.txt'))));
 })();
 
 async function partOneFile(path: string): Promise<number> {
