@@ -61,7 +61,7 @@ async function partTwo(path: string): Promise<number> {
     const input = await readEntireFile(path);
     const instructions = input.split(' ');
 
-    const results = solve(instructions, state => `${state.calc}`.length <= 4);
+    const results = solve(instructions, state => state.calc < 10000);
 
     return results.values().reduce((sum, val) => sum + val, 0);
 }
