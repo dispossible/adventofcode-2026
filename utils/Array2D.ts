@@ -109,8 +109,8 @@ export default class Array2D<T = string> {
 
 export class Position {
     constructor(
-        public x: number,
-        public y: number,
+        public readonly x: number,
+        public readonly y: number,
     ) {}
 
     equals(other: Position): boolean {
